@@ -53,7 +53,7 @@ COUNTIFS never scans a million rows, and the checklist
 names the short-range trap (5).
 
 Example design: five rows. Gym 49.00 appears twice on
-2026-12-03 and is flagged twice; Metro Card 25.00 appears
+12-03 and is flagged twice; Metro Card 25.00 appears
 twice on different dates and is NOT flagged, which shows
 the date is part of the match and pre-empts the "but I
 really did buy two" objection inside the example itself
@@ -132,6 +132,11 @@ def main():
     assert simulate(ROWS + [("", "", 0.0), ("", "", 0.0)]) == EXPECTED
     assert simulate([("12-02", "Metro Card", 25.00),
                      ("12-05", "Metro Card", 25.00)]) == []
+    # A triple charge (count 3) must list all three copies:
+    # the formula's >1 threshold keeps every row of the
+    # repeated triple, not just the extra copies.
+    triple = [("12-03", "Gym", 49.00)] * 3
+    assert simulate(triple) == triple
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
